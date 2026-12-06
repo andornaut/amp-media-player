@@ -34,7 +34,7 @@
     "globals": "^17.14.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.2",
-    "markdownlint-cli2": "0.24.0",
+    "markdownlint-cli2": "0.24.2",
     "prettier": "^3.10.1"
   },
   "engines": {
@@ -49,7 +49,7 @@
     "watch": "node build.mjs --watch"
   },
   "overrides": {
-    "markdownlint-cli2@0.24.0": {
+    "markdownlint-cli2@0.24.2": {
       "markdownlint": "0.42.1",
       "katex": "0.19.1"
     }
