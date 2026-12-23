@@ -23,7 +23,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "esbuild": "^0.28.2",
     "eslint": "^9.39.5",
@@ -31,11 +31,11 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-simple-import-sort": "^14.0.0",
     "eslint-plugin-sort-destructure-keys": "^3.0.0",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "husky": "^9.1.7",
-    "lint-staged": "^17.7.0",
-    "markdownlint-cli2": "0.24.2",
-    "prettier": "^3.10.2"
+    "lint-staged": "^17.7.1",
+    "markdownlint-cli2": "0.25.0",
+    "prettier": "^3.10.3"
   },
   "engines": {
     "node": ">=24.22.2"
@@ -49,8 +49,7 @@
     "watch": "node build.mjs --watch"
   },
   "overrides": {
-    "markdownlint-cli2@0.24.2": {
-      "markdownlint": "0.42.1",
+    "markdownlint-cli2@0.25.0": {
       "katex": "0.19.1"
     }
   }
