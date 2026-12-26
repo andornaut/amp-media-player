@@ -52,25 +52,5 @@ jobs:
         with:
           version: v29.10.2
 
-      - name: Lint
-        run: |
-          set -euo pipefail
-          source tests/container/stock
-          stock_begin "$PWD"
-          stock_image node_image "node:$(sed 's/^v//' .nvmrc)"
-          STOCK_NETWORK=bridge stock_run "${node_image}" -- sh -ec '
-          git config --global url.https://github.com/.insteadOf ssh://git@github.com/
-          git config --global --add url.https://github.com/.insteadOf git@github.com:
-          HUSKY=0 npm ci --ignore-scripts --maxsockets=1 --legacy-peer-deps --no-audit --no-fund
-          for script in tests/container/stock tests/container/check-stock; do bash -n "$script"; done
-          for script in tests/container/node tests/container/markdown; do sh -n "$script"; done
-          npm run lint
-          sh tests/container/markdown
-          '
-          stock_image shellcheck_image koalaman/shellcheck:v0.12.0
-          shell_files=(tests/container/stock tests/container/check-stock tests/container/node tests/container/markdown)
-          while IFS= read -r -d '' path; do
-              if [[ ${path} == *.sh ]]; then shell_files+=("${path}"); fi
-          done < "${scratch}/source.list"
-          stock_readonly "${shellcheck_image}" /bin/shellcheck -x -P SCRIPTDIR "${shell_files[@]}"
-          stock_finish
+      - name: Run lint
+        run: make lint

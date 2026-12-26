@@ -45,6 +45,7 @@
     "build:prod": "node build.mjs --production",
     "format": "prettier --write . && eslint --fix .",
     "lint": "prettier --check . && eslint --max-warnings 0 .",
+    "lint:markdown": "markdownlint-cli2",
     "prepare": "husky",
     "watch": "node build.mjs --watch"
   },
